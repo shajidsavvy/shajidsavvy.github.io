@@ -8,22 +8,37 @@
 <html lang="en" data-theme="cyan" class="basic">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23070d19%27/%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20rx%3D%2712%27%20fill%3D%27none%27%20stroke%3D%27%2322d3ee%27%20stroke-width%3D%273%27/%3E%3Cpath%20d%3D%27M17%2020l13%2012-13%2012%27%20fill%3D%27none%27%20stroke%3D%27%2322d3ee%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M35%2045h14%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E" />
+  <!--
+    WHAT IS WHERE (search the name to jump there)
+    1. <style> ................... all design (each part starts with =====)
+    2. HOW TO CHANGE ............. short guide
+    3. var ME .................... your details
+    4. <nav, <main .............. the page you see
+    5. class="print-sheet" ....... print and plain version
+    6. <script> ................. actions (each part starts with =====)
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <meta name="theme-color" content="#03060c" />
   <title>Muhammad Sahed Ahmmed</title>
-  <meta name="description" content="Curious about Web3. Serious about SEO. Ready to work remotely." />
+  <meta name="description" content="SEO x Web3 specialist in Khulna, Bangladesh. I help websites get found on Google, write clear articles and research blockchain projects." />
   <meta name="author" content="Muhammad Sahed Ahmmed" />
   <meta name="robots" content="index, follow, max-snippet:-1" />
   <meta property="og:type" content="profile" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Muhammad Sahed Ahmmed" />
-  <meta property="og:description" content="Curious about Web3. Serious about SEO. Ready to work remotely." />
+  <meta property="og:description" content="SEO x Web3 specialist in Khulna, Bangladesh. I help websites get found on Google, write clear articles and research blockchain projects." />
   <meta property="profile:first_name" content="Muhammad Sahed" />
   <meta property="profile:last_name" content="Ahmmed" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://shajidsavvy.github.io/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Muhammad Sahed Ahmmed, SEO x Web3" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://shajidsavvy.github.io/og-preview.jpg" />
   <meta name="twitter:title" content="Muhammad Sahed Ahmmed" />
-  <meta name="twitter:description" content="Curious about Web3. Serious about SEO. Ready to work remotely." />
+  <meta name="twitter:description" content="SEO x Web3 specialist in Khulna, Bangladesh. I help websites get found on Google, write clear articles and research blockchain projects." />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,12 +46,13 @@
   "name": "Muhammad Sahed Ahmmed",
   "mainEntity": {
     "@type": "Person",
+    "image": "https://shajidsavvy.github.io/og-preview.jpg",
     "name": "Muhammad Sahed Ahmmed",
     "alternateName": [
       "ムハッマド・サヘド・アハッメド",
       "মুহাম্মাদ সাহেদ আহম্মেদ"
     ],
-    "description": "Curious about Web3. Serious about SEO. Ready to work remotely.",
+    "description": "SEO x Web3 specialist in Khulna, Bangladesh. I help websites get found on Google, write clear articles and research blockchain projects.",
     "jobTitle": [
       "SEO Specialist",
       "Blockchain Specialist",
@@ -64,7 +80,10 @@
       "ja"
     ],
     "sameAs": [
-      "https://github.com/shajidsavvy/"
+      "https://github.com/shajidsavvy/",
+      "https://www.facebook.com/shajidsavvy",
+      "https://www.instagram.com/shajidsavvy",
+      "https://x.com/shajidsavvy"
     ]
   }
 }
@@ -168,24 +187,20 @@
       position: relative;
     }
 
-    /* ===== Moving background layers ===== */
-    #neural-canvas {
-      position: fixed;
-      top: 0; right: 0; bottom: 0; left: 0; inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -3;
-      pointer-events: none;
-      transform: translateZ(0);
-    }
-
+    /* ===== Background: two soft lights that slowly breathe =====
+       Nothing moves and only "opacity" changes, so it is very light. */
+    .bg-flow { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; }
+    .flow { position: absolute; width: 90vmax; height: 90vmax; opacity: 0.1; background: radial-gradient(closest-side, rgba(var(--accent-rgb), 0.26), transparent); animation: breathe 9s ease-in-out infinite; }
+    .flow:first-child { top: -30vmax; left: -35vmax; }
+    .flow:last-child { right: -35vmax; bottom: -30vmax; background-image: radial-gradient(closest-side, rgba(var(--accent-2-rgb), 0.24), transparent); animation-delay: -4.5s; }
+    @keyframes breathe { 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
 
     .parallax-orbs {
       position: fixed;
       top: -15%; right: 0; bottom: -15%; left: 0; inset: -15% 0;
       z-index: -2;
       pointer-events: none;
-      will-change: transform;
       background:
         radial-gradient(circle at 14% 16%, rgba(var(--accent-rgb), 0.16), transparent 38%),
         radial-gradient(circle at 86% 24%, rgba(var(--accent-2-rgb), 0.12), transparent 36%),
@@ -211,76 +226,6 @@
       border-radius: 999px;
     }
     @media (hover: hover) { ::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.65); } }
-
-    /* ===== Section dots on the right side ===== */
-    .scroll-rail {
-      position: fixed;
-      right: 18px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 45;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 7px;
-      border-radius: 999px;
-      background: rgba(7, 13, 25, 0.78);
-      border: 1px solid rgba(var(--accent-rgb), 0.22);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .rail-dot {
-      position: relative;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(var(--accent-rgb), 0.35);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
-      text-decoration: none;
-    }
-
-    .rail-dot.active {
-      background: var(--accent);
-      transform: scale(1.38);
-      box-shadow: 0 0 12px var(--accent);
-    }
-    @media (hover: hover) { .rail-dot:hover {
-      background: var(--accent);
-      transform: scale(1.38);
-      box-shadow: 0 0 12px var(--accent);
-    } }
-
-    .rail-dot::after {
-      content: attr(data-label);
-      position: absolute;
-      right: 20px;
-      top: 50%;
-      transform: translateY(-50%) translateX(6px);
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(6, 12, 24, 0.95);
-      border: 1px solid rgba(var(--accent-rgb), 0.35);
-      color: var(--text-bright);
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    @media (hover: hover) { .rail-dot:hover::after {
-      opacity: 1;
-      transform: translateY(-50%) translateX(0);
-    } }
-
-    @media (max-width: 1320px) {
-      .scroll-rail { display: none; }
-    }
 
     /* ===== Top bar ===== */
     .hud-nav {
@@ -450,7 +395,6 @@
       padding: 26px 20px 72px;
     }
 
-    [data-track-section],
     section[id] {
       scroll-margin-top: 96px;
     }
@@ -640,17 +584,6 @@
       animation: holoSweep 4.5s ease-in-out infinite;
       z-index: 2;
       pointer-events: none;
-    }
-
-    .monogram-hex span {
-      font-family: var(--font-hud);
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--text-bright);
-      text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.75);
-      position: relative;
-      z-index: 1;
     }
 
     .monogram-hex img {
@@ -1237,7 +1170,7 @@
     }
 
     .lang-track {
-      height: 6px;
+      height: 4px;
       width: 100%;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
@@ -1247,8 +1180,7 @@
     .lang-bar {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.55);
+      background: #64748b; /* dark mode; white mode, print and plain version use #94a3b8 */
       transform-origin: left center;
       transform: scaleX(0);
       transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
@@ -1491,10 +1423,8 @@
       }
     }
 
-    html.is-zoomed .hud-nav {
-      position: relative;
-      top: auto;
-      transform: none;
+    @media screen and (pointer: coarse) {
+      .parallax-orbs, .scanline-overlay { bottom: auto; height: 100vh; height: 100lvh; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1523,6 +1453,8 @@
 
     body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     input, textarea { -webkit-user-select: text; user-select: text; }
+    /* Copy is allowed in the top section: name and contact details */
+    .hero-panel, .hero-panel *, .contact-strip, .contact-strip * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
     img { -webkit-user-drag: none; pointer-events: none; }
 
     /* ===== Photo tap effects ===== */
@@ -1547,19 +1479,18 @@
         --status-green: #046048;
       }
       html[data-mode="light"] .scanline-overlay { background-image: linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px); background-size: 56px 56px; }
-      html[data-mode="light"] .hud-nav, html[data-mode="light"] .scroll-rail, html[data-mode="light"] .toast, html[data-mode="light"] .rail-dot::after, html[data-mode="light"] .palette-box { background: rgba(243, 244, 246, 0.97); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14); }
+      html[data-mode="light"] .hud-nav, html[data-mode="light"] .toast, html[data-mode="light"] .palette-box { background: rgba(243, 244, 246, 0.97); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14); }
       html[data-mode="light"] .hero-panel, html[data-mode="light"] .terminal-panel { background: #f3f4f6; }
       html[data-mode="light"] .holo-panel { box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09); }
       html[data-mode="light"] .hero-name { background-image: linear-gradient(100deg, #0f172a 10%, var(--accent) 55%, var(--accent-2) 100%); }
       html[data-mode="light"] .hud-btn:not(.primary), html[data-mode="light"] .theme-switcher, html[data-mode="light"] .metric-cell:not(.remote-ready), html[data-mode="light"] .exp-node, html[data-mode="light"] .skill-pill, html[data-mode="light"] .cyber-badge:not(.highlight), html[data-mode="light"] .filter-pills, html[data-mode="light"] .kbd { background-color: rgba(15, 23, 42, 0.035); border-color: var(--border-dim); }
       html[data-mode="light"] .contact-strip, html[data-mode="light"] .term-header, html[data-mode="light"] .term-input-row, html[data-mode="light"] .palette-top { border-color: var(--border-dim); }
       html[data-mode="light"] .monogram-hex { background: #e3ebf1; }
-      html[data-mode="light"] .monogram-hex span { text-shadow: none; }
       html[data-mode="light"] .holo-pass { background: linear-gradient(135deg, #e3ebf1, #f3f4f6 55%, #fef3c7); }
       html[data-mode="light"] .term-output { color: #0369a1; }
       html[data-mode="light"] .radar-grid, html[data-mode="light"] .radar-axis { stroke: rgba(15, 23, 42, 0.16); }
       html[data-mode="light"] .lang-track, html[data-mode="light"] .scroll-progress-track { background: rgba(15, 23, 42, 0.1); }
-      @media (hover: hover) { html[data-mode="light"] .rail-dot:not(.active):not(:hover) { background: rgba(15, 23, 42, 0.18); } }
+      html[data-mode="light"] .lang-bar { background: #94a3b8; }
       html[data-mode="light"] .metric-cell.remote-ready .metric-val { color: #046048; text-shadow: none; }
       html[data-mode="light"] .metric-cell.remote-ready .metric-lbl { color: #065f46; }
       html[data-mode="light"][data-theme="gold"] { --accent: #92400e; --accent-rgb: 146, 64, 14; --accent-2: #b03a0c; --accent-2-rgb: 176, 58, 12; --border-glow: rgba(146, 64, 14, 0.45); }
@@ -1641,10 +1572,9 @@
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
       }
 
-      #neural-canvas,
+      .bg-flow,
       .parallax-orbs,
       .scanline-overlay,
-      .scroll-rail,
       .hud-nav,
       #top.shell,
       .palette-backdrop,
@@ -2075,7 +2005,7 @@
       .ps-lang-svg {
         display: block;
         width: 100%;
-        height: 4pt;
+        height: 2.6pt;
       }
 
       .ps-facts {
@@ -2115,7 +2045,7 @@
     }
       .hud-brand { white-space: nowrap; }
     a.mode-btn { text-decoration: none; }
-    /* ===== Later adjustments: top bar ===== */
+    /* ===== Top bar: size fixes ===== */
     @media (max-width: 360px) {
       .hud-brand { letter-spacing: 0.06em; }
       #modeLabel { display: none; }
@@ -2139,13 +2069,12 @@
       .hud-nav { margin-top: 8px; padding: 8px 10px 10px; }
       .hud-nav .hud-btn { padding: 5px 8px; gap: 5px; }
     }
-      .hud-nav, .scroll-rail, .bento-grid, .site-footer, .shell > .holo-panel { transition: opacity 0.12s ease, transform 0.3s ease; }
+      .hud-nav, .bento-grid, .site-footer, .shell > .holo-panel { transition: opacity 0.12s ease, transform 0.3s ease; }
     /* ===== Terminal while typing ===== */
     body.typing .hud-nav,
-    body.typing .scroll-rail,
-    body.typing #neural-canvas,
+    body.typing .bg-flow,
     body.typing .shell > *:not(#console) { opacity: 0.08; }
-    body.typing .hud-nav, body.typing .scroll-rail, body.typing .shell > *:not(#console) { pointer-events: none; }
+    body.typing .hud-nav, body.typing .shell > *:not(#console) { pointer-events: none; }
     body.typing #console {
       position: fixed; z-index: 60; margin: 0; display: flex; flex-direction: column;
       transform-origin: 0 0; transition: none; animation: none !important;
@@ -2171,9 +2100,10 @@
     .term-run { flex-shrink: 0; font: 700 0.75rem var(--font-mono); color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 7px; padding: 6px 12px; cursor: pointer; }
     html { scrollbar-gutter: stable; }
     html.scroll-lock { overflow: hidden; overscroll-behavior: none; }
-    .palette-backdrop { touch-action: pinch-zoom; }
-    .palette-box { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
-    body.typing { touch-action: pinch-zoom; }
+    html, body { touch-action: pan-x pan-y; }
+    .palette-backdrop { touch-action: none; }
+    .palette-box { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+    body.typing { touch-action: none; }
     body.typing #console .term-output { overscroll-behavior: contain; }
     /* ===== Shining highlights ===== */
     .cyber-badge.highlight, .exp-date, .lang-tier { position: relative; overflow: hidden; }
@@ -2183,16 +2113,14 @@
       translate: -100% 0; animation: shine 3.2s ease-in-out infinite;
     }
     .cyber-badge.highlight { animation: badgeBeat 3.2s ease-in-out infinite; }
-    .edu-degree { background: linear-gradient(100deg, var(--text-bright) 40%, var(--accent) 50%, var(--text-bright) 60%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 5s linear infinite; }
+    .edu-degree, .exp-role, .pass-title { background: linear-gradient(100deg, var(--text-bright) 40%, var(--accent) 50%, var(--text-bright) 60%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 5s linear infinite; }
     @keyframes shine { 0%, 45% { translate: -100% 0; } 85%, 100% { translate: 100% 0; } }
     @keyframes badgeBeat { 0%, 45%, 100% { scale: 1; } 65% { scale: 1.07; } }
     @keyframes textShine { 0%, 40% { background-position: 100% 0; } 90%, 100% { background-position: 0 0; } }
-    @media (prefers-reduced-motion: reduce) { .cyber-badge.highlight, .cyber-badge.highlight::after, .exp-date::after, .lang-tier::after, .edu-degree { animation: none; } }
-    @media print { .edu-degree { -webkit-text-fill-color: currentColor; background: none; } }
-    .scroll-rail { display: none; }
+    @media (prefers-reduced-motion: reduce) { .cyber-badge.highlight, .cyber-badge.highlight::after, .exp-date::after, .lang-tier::after, .edu-degree, .exp-role, .pass-title { animation: none; } }
+    @media print { .edu-degree, .exp-role, .pass-title { -webkit-text-fill-color: currentColor; background: none; } }
     html { scrollbar-width: none; scrollbar-gutter: auto; }
     html::-webkit-scrollbar { display: none; }
-    #recognition .scan-beam { display: none; }
     .radar-wrap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
     /* ===== Light mode adjustments ===== */
     html[data-mode="light"] .holo-panel, html[data-mode="light"] .hero-panel, html[data-mode="light"] .terminal-panel { background: var(--card); border-color: rgba(var(--accent-rgb), 0.16); }
@@ -2221,14 +2149,14 @@
     /* ===== JavaScript off, older browsers, inside apps ===== */
     .basic .reveal { opacity: 1; transform: none; transition: none; }
     .basic .lang-bar, .basic .radar-area-group { transform: none; opacity: 1; }
-    .basic .scan-beam, .basic #neural-canvas, .basic .hud-nav, .basic #console, .basic .filter-pills { display: none; }
+    .basic .scan-beam, .basic .bg-flow, .basic .hud-nav, .basic #console, .basic .filter-pills { display: none; }
     @media screen {
       .legacy body { background: #fff; color: #1e293b; font-family: Arial, sans-serif; line-height: 1.5; margin: 0; }
-      .legacy #top, .legacy .hud-nav, .legacy #neural-canvas, .legacy .parallax-orbs, .legacy .scanline-overlay, .legacy .scroll-rail, .legacy .toast, .legacy .palette-backdrop { display: none; }
+      .legacy #top, .legacy .hud-nav, .legacy .bg-flow, .legacy .parallax-orbs, .legacy .scanline-overlay, .legacy .toast, .legacy .palette-backdrop { display: none; }
       .legacy .print-sheet { display: block; max-width: 720px; margin: 0 auto; padding: 16px; word-wrap: break-word; }
       .legacy .print-sheet a { color: #0369a1; }
       .legacy .print-sheet svg { width: 14px; height: 14px; vertical-align: middle; }
-      .legacy .print-sheet .ps-lang-svg { width: 160px; height: 6px; display: block; }
+      .legacy .print-sheet .ps-lang-svg { width: 160px; height: 4px; display: block; }
       .legacy .ps-monogram, .legacy .ps-top-ribbon { display: none; }
       .legacy .ps-bullets { padding-left: 20px; }
       .legacy .ps-name { font-size: 26px; margin: 4px 0; }
@@ -2267,7 +2195,24 @@
       .site-footer { padding-bottom: 48px; }
       .toast { bottom: 70px; }
     }
-    html.scrolling :is(.orbit-ring, .orbit-ring-2, .pulse-beacon, .sonar-wave, .edu-degree, .cyber-badge.highlight, .skill-pill .key, .radar-label.key),
+    /* ===== Skills and job points arrive one by one ===== */
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .wait .skill-pill, .wait li { opacity: 0; }
+      .play .skill-pill { animation: itemIn 0.45s ease backwards; }
+      .play .skill-pill:nth-child(2) { animation-delay: 60ms; }
+      .play .skill-pill:nth-child(3) { animation-delay: 120ms; }
+      .play .skill-pill:nth-child(4) { animation-delay: 180ms; }
+      .play .skill-pill:nth-child(5) { animation-delay: 240ms; }
+      .play .skill-pill:nth-child(6) { animation-delay: 300ms; }
+      .play .skill-pill:nth-child(7) { animation-delay: 360ms; }
+      .play .skill-pill:nth-child(8) { animation-delay: 420ms; }
+      .play li { animation: itemIn 0.45s ease 100ms backwards; }
+      .play li:nth-child(2) { animation-delay: 220ms; }
+      .play li:nth-child(3) { animation-delay: 340ms; }
+      .play li:nth-child(n+4) { animation-delay: 460ms; }
+    }
+    @keyframes itemIn { from { opacity: 0; translate: 0 10px; } }
+    html.scrolling :is(.orbit-ring, .orbit-ring-2, .pulse-beacon, .sonar-wave, .edu-degree, .exp-role, .pass-title, .cyber-badge.highlight, .skill-pill .key, .radar-label.key),
     html.scrolling .monogram-hex::before,
     html.scrolling :is(.cyber-badge.highlight, .exp-date, .lang-tier)::after { animation-play-state: paused; }
     .offscreen, .offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
@@ -2313,13 +2258,13 @@
       .in-app .hud-actions > .primary, .in-app #saveContactBtn, .in-app .palette-item[data-action="print"], .in-app .palette-item[data-action="save-contact"], .in-app .qr-save { opacity: 0.45; }
       .qr-save { justify-content: center; min-height: 32px; margin-top: 6px; }
       .in-app .app-note { z-index: 250; }
-      .in-app #neural-canvas, .in-app .parallax-orbs { display: none; }
-      .in-app *:not(.app-note), .in-app *::before, .in-app *::after { animation: none !important; will-change: auto !important; }
+      .in-app .parallax-orbs { display: none; }
       .legacy .app-note { background: #fff; color: #1e293b; border-color: #0369a1; right: 12px; }
       @keyframes noteIn { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
     }
   </style>
   <script>
+    /* ===== Check the device first ===== */
     /* Inside apps (Claude, Facebook, Instagram and so on): no moving background or animations. */
     (function () {
       var ua = navigator.userAgent;
@@ -2335,22 +2280,35 @@
 </head>
 <body>
 <!--
-  EDIT YOUR DETAILS: change only the text inside the quotes in MY DETAILS below, save, reload.
-  ADD: copy one whole { ... } or "..." line, paste it below, keep a comma between items.
-  DELETE: remove that whole line or { ... }. A * before a skill highlights it. job type: seo or blockchain.
+  HOW TO CHANGE YOUR DETAILS
+  1. Keep a copy of the old file.
+  2. Change only the words in quotes and the numbers in MY DETAILS (below).
+  3. Keep quotes, commas and brackets. Write \' for an apostrophe.
+  Add: copy a { ... } block, paste after it, put a comma between.
+  Type: seo, blockchain or all (jobs: seo or blockchain).
+  * before a skill = animation. percent = 0 to 100.
+  Numbers (utcHours, percent, chart) have no quotes.
+  New time zone: change timeZone, utcHours and cityCode together.
+  chart: keep 6 lines. preview: the short Google text.
+  Buttons stop working? A quote or comma is wrong: undo.
 
-  DO NOT: remove quotes, commas or brackets; rename the words before the colons; change id="..." names.
-  Use \' for an apostrophe. If details stop updating, a quote or comma is wrong: undo your last change.
+  TURN ZOOM ON (it is off now)
+  1. In the line with name="viewport", delete:
+     , minimum-scale=1.0, maximum-scale=1.0, user-scalable=no
+  2. Delete the line:  html, body { touch-action: pan-x pan-y; }
+  3. Delete from "===== Zoom off" down to just above "===== Experience filter".
+  TURN COPY ON (it is off now)
+  1. Delete the whole <script> that starts with "===== Block copy".
+  2. Delete the CSS lines starting:  body { -webkit-user-select   and   img { -webkit-user-drag
+  (The top section, name and contact details, can already be copied.)
+  To turn them OFF again, use your saved old file.
 
-  SYNC THESE BY HAND:
-  1. Google and social preview: edit <title>, the "description" lines and the block named ld+json at the top.
-  2. JavaScript off: change the same words in the page text further down (Find the old value, replace all).
-  3. Skills chart: in "radar-area" and its circles, centre is 130,110 and 100% is 80 units out.
-     Change the corner point, its circle (cx, cy) and its <title>.
-  4. QR code: change details here, open the page, press Save Contact, open the .vcf file as text, copy it
-     into a QR generator (plain Text, not dynamic), download SVG. Replace <svg class="qr-code">...</svg>
-     with it, keep class="qr-code" and a viewBox, then scan to check.
-  Also by hand: photo, summary of skills in "I DO" lines, time zone (UTC+6), terminal prompt "khulna".
+  Code copies MY DETAILS to the page, print, plain version, chart, QR code and time.
+  CHANGE BY HAND (code cannot): search the old words for
+  Social preview .............  <head> (title, description) - apps read these as written
+  JavaScript off view ........  the old words, change every copy
+  Headings ...................  sec-title
+  Photo ......................  data:image/jpeg;base64,
 -->
 <script>
 /* MY DETAILS */
@@ -2363,7 +2321,22 @@ var ME = {
   phone: '+880 1950-607180',
   whatsapp: 'shajidsavvy',
   github: 'shajidsavvy',
+  // SOCIAL LINKS: paste the full address between the quotes. Empty = hidden.
+  // Add a line to add one, delete a line to remove one.
+  social: [
+    { name: 'Facebook', link: 'https://www.facebook.com/shajidsavvy' },
+    { name: 'Instagram', link: 'https://www.instagram.com/shajidsavvy' },
+    { name: 'X', link: 'https://x.com/shajidsavvy' }
+  ],
   city: 'Khulna, Bangladesh',
+  cityCode: 'KHL',
+  timeZone: 'Asia/Dhaka',
+  utcHours: 6,
+  initials: 'MSA',
+  prompt: 'sahed@khulna',
+  preview: 'SEO x Web3 specialist in Khulna, Bangladesh. I help websites get found on Google, write clear articles and research blockchain projects.',
+  chart: [ ['SEO', 'SEO', 92], ['WRITING', 'Writing', 90], ['BLOCKCHAIN', 'Blockchain & Web3', 82],
+           ['COMPUTERS', 'Computers', 85], ['GITHUB', 'Git & Open Source', 82], ['REMOTE', 'Remote Work', 90] ],
   since: '2023',
   summary: 'I studied Computer Technology (Diploma in Engineering), so I\'m comfortable with the technical side too. I like helping websites get found on Google, writing articles people can actually use, and learning how Web3 works.',
   jobs: [
@@ -2394,18 +2367,10 @@ var ME = {
   ]
 };
 </script>
-  <canvas id="neural-canvas" aria-hidden="true"></canvas>
-  <div class="parallax-orbs" id="parallaxOrbs" aria-hidden="true"></div>
+  <div class="bg-flow" aria-hidden="true"><i class="flow"></i><i class="flow"></i></div>
+  <div class="parallax-orbs" aria-hidden="true"></div>
   <div class="scanline-overlay" aria-hidden="true"></div>
 
-  <aside class="scroll-rail no-print" aria-label="Section quick navigation">
-    <a href="#top" class="rail-dot active" data-section="top" data-label="Identity" aria-label="Jump to Identity" aria-current="location"></a>
-    <a href="#summary" class="rail-dot" data-section="summary" data-label="Profile" aria-label="Jump to Profile"></a>
-    <a href="#experience" class="rail-dot" data-section="experience" data-label="Experience" aria-label="Jump to Experience"></a>
-    <a href="#education" class="rail-dot" data-section="education" data-label="Education" aria-label="Jump to Education"></a>
-    <a href="#skills" class="rail-dot" data-section="skills" data-label="Skills" aria-label="Jump to Skills"></a>
-    <a href="#console" class="rail-dot" data-section="console" data-label="Console" aria-label="Jump to Console"></a>
-  </aside>
 
   <nav class="hud-nav no-print" aria-label="Interactive controls">
     <div class="hud-top">
@@ -2462,7 +2427,7 @@ var ME = {
   </nav>
 
   <main id="top" class="shell">
-    <header class="holo-panel hero-panel reveal in-view" data-track-section="top">
+    <header class="holo-panel hero-panel reveal in-view">
       <span class="scan-beam" aria-hidden="true"></span>
       <span class="corner-accent corner-tl" aria-hidden="true"></span>
       <span class="corner-accent corner-br" aria-hidden="true"></span>
@@ -2534,10 +2499,13 @@ var ME = {
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
           <span class="link-text">github.com/shajidsavvy</span>
         </a>
+        <a data-social class="contact-link" href="https://www.facebook.com/shajidsavvy" target="_blank" rel="noopener noreferrer me"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="link-text">Facebook</span></a>
+        <a data-social class="contact-link" href="https://www.instagram.com/shajidsavvy" target="_blank" rel="noopener noreferrer me"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="link-text">Instagram</span></a>
+        <a data-social class="contact-link" href="https://x.com/shajidsavvy" target="_blank" rel="noopener noreferrer me"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="link-text">X</span></a>
       </div>
     </header>
 
-    <section id="summary" class="holo-panel summary-panel reveal" data-track-section="summary">
+    <section id="summary" class="holo-panel summary-panel reveal">
       <span class="scan-beam" aria-hidden="true"></span>
       <div class="sec-head">
         <h2 class="sec-title"><span class="sec-idx">01</span> Executive Profile</h2>
@@ -2550,7 +2518,7 @@ var ME = {
 
     <div class="bento-grid">
       <div class="bento-col">
-        <section id="experience" class="holo-panel reveal" data-track-section="experience">
+        <section id="experience" class="holo-panel reveal">
           <span class="scan-beam" aria-hidden="true"></span>
           <span class="corner-accent corner-tl" aria-hidden="true"></span>
           <div class="sec-head">
@@ -2591,7 +2559,7 @@ var ME = {
           </div>
         </section>
 
-        <section id="education" class="holo-panel reveal" data-track-section="education">
+        <section id="education" class="holo-panel reveal">
           <span class="scan-beam" aria-hidden="true"></span>
           <div class="sec-head">
             <h2 class="sec-title"><span class="sec-idx">03</span> Education</h2>
@@ -2607,7 +2575,6 @@ var ME = {
 
       <div class="bento-col">
         <section id="recognition" class="holo-panel reveal">
-          <span class="scan-beam" aria-hidden="true"></span>
           <div class="sec-head">
             <h2 class="sec-title"><span class="sec-idx">04</span> Recognition</h2>
             <div class="sec-line"></div>
@@ -2627,7 +2594,7 @@ var ME = {
           </div>
         </section>
 
-        <section id="skills" class="holo-panel reveal" data-track-section="skills">
+        <section id="skills" class="holo-panel reveal">
           <span class="scan-beam" aria-hidden="true"></span>
           <span class="corner-accent corner-br" aria-hidden="true"></span>
           <div class="sec-head">
@@ -2731,7 +2698,7 @@ var ME = {
       </div>
     </div>
 
-    <section id="console" class="holo-panel terminal-panel reveal no-print" data-track-section="console" aria-label="Interactive recruiter console">
+    <section id="console" class="holo-panel terminal-panel reveal no-print" aria-label="Interactive recruiter console">
       <span class="scan-beam" aria-hidden="true"></span>
       <div class="term-header">
         <div class="term-dots">
@@ -2896,6 +2863,9 @@ var ME = {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <span>Khulna, Bangladesh</span>
           </a>
+          <a data-social class="ps-contact-item" href="https://www.facebook.com/shajidsavvy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Facebook: facebook.com/shajidsavvy</span></a>
+          <a data-social class="ps-contact-item" href="https://www.instagram.com/shajidsavvy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Instagram: instagram.com/shajidsavvy</span></a>
+          <a data-social class="ps-contact-item" href="https://x.com/shajidsavvy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>X: x.com/shajidsavvy</span></a>
         </div>
       </header>
 
@@ -3013,7 +2983,7 @@ var ME = {
               </div>
               <svg class="ps-lang-svg" viewBox="0 0 100 5" preserveAspectRatio="none">
                 <rect x="0" y="0" width="100" height="5" rx="2.5" fill="#e2e8f0"/>
-                <rect x="0" y="0" width="100" height="5" rx="2.5" fill="#0f172a"/>
+                <rect x="0" y="0" width="100" height="5" rx="2.5" fill="#94a3b8"/>
               </svg>
             </div>
 
@@ -3024,7 +2994,7 @@ var ME = {
               </div>
               <svg class="ps-lang-svg" viewBox="0 0 100 5" preserveAspectRatio="none">
                 <rect x="0" y="0" width="100" height="5" rx="2.5" fill="#e2e8f0"/>
-                <rect x="0" y="0" width="72" height="5" rx="2.5" fill="#0284c7"/>
+                <rect x="0" y="0" width="72" height="5" rx="2.5" fill="#94a3b8"/>
               </svg>
             </div>
 
@@ -3035,7 +3005,7 @@ var ME = {
               </div>
               <svg class="ps-lang-svg" viewBox="0 0 100 5" preserveAspectRatio="none">
                 <rect x="0" y="0" width="100" height="5" rx="2.5" fill="#e2e8f0"/>
-                <rect x="0" y="0" width="30" height="5" rx="2.5" fill="#38bdf8"/>
+                <rect x="0" y="0" width="30" height="5" rx="2.5" fill="#94a3b8"/>
               </svg>
             </div>
           </section>
@@ -3060,6 +3030,7 @@ var ME = {
   </article>
 
   <script>
+/* ===== Copy MY DETAILS into the page ===== */
 /* Copies MY DETAILS into the page and the print resume. Runs once. */
 (function () {
   function all(q, f) { Array.prototype.forEach.call(document.querySelectorAll(q), f); }
@@ -3084,8 +3055,23 @@ var ME = {
   link('a[href^="tel:"]', 'tel:' + tel, ME.phone);
   link('.contact-link[href*="wa.me"], .whatsapp-icon-btn', wa);
   link('.ps-contact-item[href*="wa.me"]', wa, 'WhatsApp: ' + ME.whatsapp);
+  [].forEach.call(document.querySelectorAll('a[title^="Chat on WhatsApp"]'), function (a) {
+    a.title = 'Chat on WhatsApp (@' + ME.whatsapp + ')';
+  });
   link('.contact-link[href*="github.com"], .ps-contact-item[href*="github.com"]', ME.git, git);
   link('a[href*="google.com/maps"]', map_, ME.city);
+
+  /* social links: page, print and plain version */
+  var social = (ME.social || []).filter(function (x) { return /^https?:\/\//i.test(x.link); });
+  var linkIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+  all('[data-social]', function (n) { n.parentNode.removeChild(n); });
+  one('.contact-strip').insertAdjacentHTML('beforeend', map(social, function (x) {
+    return '<a class="contact-link" href="' + e(x.link) + '" target="_blank" rel="noopener noreferrer me">' + linkIcon + '<span class="link-text">' + e(x.name) + '</span></a>';
+  }));
+  one('.ps-contact-row').insertAdjacentHTML('beforeend', map(social, function (x) {
+    return '<a class="ps-contact-item" href="' + e(x.link) + '">' + linkIcon + '<span>' + e(x.name + ': ' + x.link.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')) + '</span></a>';
+  }));
+  var socialUrls = social.map(function (x) { return x.link; });
 
   var h = one('#scrambleName'); h.textContent = up; h.setAttribute('data-value', up);
   one('.monogram-hex img').alt = ME.name;
@@ -3094,6 +3080,12 @@ var ME = {
   one('.hero-roles').innerHTML = map(ME.titles, function (t, i) { return '<span class="role-chip' + (i === 1 ? ' gold' : '') + '">' + e(t) + '</span>'; });
   set('.summary-copy, .ps-summary p', ME.summary);
   set('.ps-loc-sub', ME.city + ' · UTC+6');
+  var town = ME.city.split(',')[0];
+  var year = one('#year'); if (year && year.nextSibling) year.nextSibling.textContent = ' ' + up;
+  var when = one('.time-body .metric-lbl'); if (when) when.textContent = ME.city + ' (UTC+6)';
+  all('a.contact-link[href*="google.com/maps"]', function (a) { a.title = 'View ' + ME.city + ' on Google Maps'; });
+  all('.qr-code', function (n) { n.setAttribute('aria-label', 'QR code with contact details of ' + ME.name); });
+  ME.town = town;
   set('.ps-footer span:first-child', ME.name + ' · Resume');
   set('.ps-footer span:last-child', ME.email + ' · ' + git);
 
@@ -3107,15 +3099,15 @@ var ME = {
   var sec = all.bind(null, '.ps-sec');
   function printBox(item) { var n = one(item); return n && n.parentNode; }
   var pj = printBox('.ps-exp-item'), pe = printBox('.ps-edu-card'), ps = printBox('.ps-skill-group'), pa = printBox('.ps-cred-box'), pl = printBox('.ps-lang-row');
-  var bar = one('.ps-lang-svg').outerHTML;
+  var bar = one('.ps-lang-svg').outerHTML, tones = ['#94a3b8', '#94a3b8', '#94a3b8'];
   if (pj) fill(pj, '.ps-exp-item', map(ME.jobs, function (j) {
     return '<div class="ps-exp-item"><div class="ps-exp-head"><div class="ps-exp-role">' + e(j.role) + '</div><span class="ps-exp-date">' + e(j.date) + '</span></div><div class="ps-exp-org">' + e(j.org) + '</div><ul class="ps-bullets">' + points(j) + '</ul></div>';
   }));
   fill(one('#education'), '.edu-degree, .edu-school, .edu-badges', map(ME.education, function (d, i) {
-    return '<h3 class="edu-degree"' + (i ? ' style="margin-top:18px"' : '') + '>' + e(d.degree) + '</h3><p class="edu-school">' + e(d.school) + '</p><div class="edu-badges"><span class="cyber-badge highlight">' + e(d.result) + '</span></div>';
+    return '<h3 class="edu-degree"' + (i ? ' style="margin-top:18px"' : '') + '>' + e(d.degree) + '</h3><p class="edu-school">' + e(d.school) + '</p>' + (d.result ? '<div class="edu-badges"><span class="cyber-badge highlight">' + e(d.result) + '</span></div>' : '');
   }));
   if (pe) fill(pe, '.ps-edu-card', map(ME.education, function (d) {
-    return '<div class="ps-edu-card"><div class="ps-edu-deg">' + e(d.degree) + '</div><div class="ps-edu-inst">' + e(d.school) + '</div><div class="ps-edu-tags"><span class="ps-tag-strong">' + e(d.result) + '</span></div></div>';
+    return '<div class="ps-edu-card"><div class="ps-edu-deg">' + e(d.degree) + '</div><div class="ps-edu-inst">' + e(d.school) + '</div>' + (d.result ? '<div class="ps-edu-tags"><span class="ps-tag-strong">' + e(d.result) + '</span></div>' : '') + '</div>';
   }));
   var chip = one('.pass-top').outerHTML;
   fill(one('#recognition'), '.holo-pass', map(ME.awards, function (a, i) {
@@ -3137,38 +3129,217 @@ var ME = {
     return '<div><div class="lang-meta"><span class="lang-name">' + e(l.name) + '</span><span class="lang-tier">' + e(l.level) + '</span></div><div class="lang-track"><div class="lang-bar" style="width:' + (+l.percent) + '%;"></div></div></div>';
   });
   if (pl) fill(pl, '.ps-lang-row', map(ME.languages, function (l) {
-    var svg = bar.replace(/width="100"(?![\s\S]*width="100")/, 'width="' + (+l.percent) + '"');
+    var tone = tones[Math.min(ME.languages.indexOf(l), 2)];
+    var svg = bar.replace(/width="100"(?![\s\S]*width="100")[^>]*?fill="#[0-9a-fA-F]+"/, 'width="' + (+l.percent) + '" height="5" rx="2.5" fill="' + tone + '"');
     return '<div class="ps-lang-row"><div class="ps-lang-top"><span class="ps-lang-name">' + e(l.name) + '</span><span class="ps-lang-lvl">' + e(l.level) + '</span></div>' + svg + '</div>';
   }));
   var cg = ((ME.education[0] || {}).result || '').match(/\d+(\.\d+)?/);
   var facts = [ME.since + '+', cg ? cg[0] : '-', ('0' + ME.languages.length).slice(-2)];
   all('.metric-val', function (n, i) { if (i < 3) n.textContent = facts[i]; });
   all('.ps-fact-v', function (n, i) { if (i < 3) n.textContent = facts[i]; });
+
+  /* time zone, short city, "MSA" letters, command box name */
+  var utc = 'UTC' + (ME.utcHours < 0 ? '-' : '+') + Math.abs(ME.utcHours);
+  ME.utc = utc;
+  set('.hud-telemetry > span:first-of-type', ME.cityCode);
+  set('#liveClock', '--:--:-- ' + utc);
+  set('.ps-loc-sub', ME.city + ' · ' + utc);
+  set('.time-body .metric-lbl', ME.city + ' (' + utc + ')');
+  all('.hud-brand, .ps-monogram text', function (n) {
+    var t = n.lastChild; if (t) t.nodeValue = t.nodeValue.replace('MSA', ME.initials);
+  });
+  all('.orbital-core', function (n) {
+    n.setAttribute('title', 'Tap to ping ' + ME.initials + ' core');
+    n.setAttribute('aria-label', 'Ping ' + ME.initials + ' monogram core');
+  });
+  set('#termOutput .term-prompt, label[for="termInput"]', ME.prompt + ':~$');
+  set('#console .term-header span[style]', 'recruiter@' + ME.prompt.split('@')[0] + '-node:~$ OS.09 console');
+
+  /* skill chart: centre 130,110 and 100% is 80 units */
+  var turn = [[0, -1], [0.866, -0.5], [0.866, 0.5], [0, 1], [-0.866, 0.5], [-0.866, -0.5]], shape = [];
+  var labels = document.querySelectorAll('.radar-label'), dots = document.querySelectorAll('.radar-dot');
+  ME.chart.forEach(function (c, i) {
+    if (!turn[i] || !dots[i]) return;
+    var x = Math.round(130 + turn[i][0] * c[2] * 0.8), y = Math.round(110 + turn[i][1] * c[2] * 0.8);
+    shape.push(x + ',' + y);
+    labels[i].textContent = c[0];
+    dots[i].setAttribute('cx', x); dots[i].setAttribute('cy', y);
+    dots[i].querySelector('title').textContent = c[1] + ': ' + c[2] + '%';
+  });
+  all('.radar-area', function (n) { n.setAttribute('points', shape.join(' ')); });
+
+  /* page title, Google details */
+  document.title = ME.name;
+  all('meta[property="og:title"], meta[name="twitter:title"], meta[name="author"]', function (n) { n.setAttribute('content', ME.name); });
+  all('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', function (n) { n.setAttribute('content', ME.preview); });
+  var parts = ME.name.split(' ');
+  all('meta[property="profile:last_name"]', function (n) { n.setAttribute('content', parts[parts.length - 1]); });
+  all('meta[property="profile:first_name"]', function (n) { n.setAttribute('content', parts.slice(0, -1).join(' ')); });
+  all('script[type="application/ld+json"]', function (n) {
+    try {
+      var d = JSON.parse(n.textContent), p = d.mainEntity;
+      d.name = p.name = ME.name;
+      p.alternateName = [ME.nameJa, ME.nameBn];
+      p.description = ME.preview;
+      p.jobTitle = ME.titles;
+      p.address = { '@type': 'PostalAddress', addressLocality: ME.city.split(', ')[0], addressCountry: ME.city.split(', ')[1] || '' };
+      p.alumniOf = { '@type': 'EducationalOrganization', name: ((ME.education[0] || {}).school || '').split(', ')[0] };
+      p.sameAs = [ME.git].concat(socialUrls);
+      n.textContent = JSON.stringify(d);
+    } catch (err) {}
+  });
+
+  /* contact card: used by Save Contact and by the QR code */
+  var first = parts[0], last = parts.length > 1 ? parts[parts.length - 1] : '';
+  ME.vcard = [
+    'BEGIN:VCARD', 'VERSION:3.0',
+    'N:' + last + ';' + parts.slice(1, -1).join(' ') + ';;' + first + ';', 'FN:' + ME.name,
+    'TITLE:' + ME.titles.join(' | '),
+    'EMAIL;TYPE=INTERNET:' + ME.email,
+    'TEL;TYPE=CELL:' + tel,
+    'ADR;TYPE=HOME:;;;' + ME.city.split(', ')[0] + ';;;' + (ME.city.split(', ')[1] || ''),
+    'URL:' + ME.git
+  ].concat(socialUrls.map(function (u) { return 'URL:' + u; }), 'END:VCARD').join('\r\n') + '\r\n';
+  try { drawQR(ME.vcard); } catch (err) {}
+
+  /* QR code maker (byte mode, level M, sizes 1 to 25) */
+  function drawQR(text) {
+    var svg = one('.qr-code'); if (!svg) return;
+    var bytes = [], enc = unescape(encodeURIComponent(text)), i, j, k;
+    for (i = 0; i < enc.length; i++) bytes.push(enc.charCodeAt(i));
+    var ECC = [10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28];
+    var BLK = [1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21];
+    var ver, raw, data;
+    for (ver = 1; ver <= 25; ver++) {
+      raw = (16 * ver + 128) * ver + 64;
+      if (ver >= 2) { var al = Math.floor(ver / 7) + 2; raw -= (25 * al - 10) * al - 55; if (ver >= 7) raw -= 36; }
+      raw = Math.floor(raw / 8);
+      data = raw - ECC[ver - 1] * BLK[ver - 1];
+      if (4 + (ver < 10 ? 8 : 16) + bytes.length * 8 <= data * 8) break;
+    }
+    if (ver > 25) return;
+
+    var bits = [];
+    function put(v, n) { for (var b = n - 1; b >= 0; b--) bits.push((v >>> b) & 1); }
+    put(4, 4); put(bytes.length, ver < 10 ? 8 : 16);
+    bytes.forEach(function (b) { put(b, 8); });
+    put(0, Math.min(4, data * 8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    for (i = 236; bits.length < data * 8; i ^= 236 ^ 17) put(i, 8);
+    var words = [];
+    for (i = 0; i < bits.length; i += 8) words.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+
+    /* error correction */
+    function mul(x, y) { var z = 0; for (var b = 7; b >= 0; b--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> b) & 1) * x; } return z; }
+    var n = ECC[ver - 1], div = [], root = 1;
+    for (i = 0; i < n - 1; i++) div.push(0);
+    div.push(1);
+    for (i = 0; i < n; i++) {
+      for (j = 0; j < n; j++) { div[j] = mul(div[j], root); if (j + 1 < n) div[j] ^= div[j + 1]; }
+      root = mul(root, 2);
+    }
+    var num = BLK[ver - 1], shortN = num - raw % num, shortLen = Math.floor(raw / num), blocks = [];
+    for (i = 0, k = 0; i < num; i++) {
+      var dat = words.slice(k, k + shortLen - n + (i < shortN ? 0 : 1)); k += dat.length;
+      var rem = div.map(function () { return 0; });
+      dat.forEach(function (b) {
+        var f = b ^ rem.shift(); rem.push(0);
+        div.forEach(function (c, x) { rem[x] ^= mul(c, f); });
+      });
+      if (i < shortN) dat.push(null);
+      blocks.push(dat.concat(rem));
+    }
+    var out = [];
+    for (i = 0; i < blocks[0].length; i++) blocks.forEach(function (b) { if (b[i] !== null) out.push(b[i]); });
+
+    /* the grid */
+    var size = ver * 4 + 17, grid = [], fixed = [], x, y;
+    for (y = 0; y < size; y++) { grid.push([]); fixed.push([]); }
+    function dot(x, y, on) { grid[y][x] = on ? 1 : 0; fixed[y][x] = true; }
+    for (i = 0; i < size; i++) { dot(6, i, i % 2 === 0); dot(i, 6, i % 2 === 0); }
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (c) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy)), px = c[0] + dx, py = c[1] + dy;
+        if (px >= 0 && px < size && py >= 0 && py < size) dot(px, py, d !== 2 && d !== 4);
+      }
+    });
+    if (ver > 1) {
+      var count = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (count * 2 - 2)) * 2, pos = [6];
+      for (i = size - 7; pos.length < count; i -= step) pos.splice(1, 0, i);
+      pos.forEach(function (px, a) { pos.forEach(function (py, b) {
+        if ((a === 0 && b === 0) || (a === 0 && b === count - 1) || (a === count - 1 && b === 0)) return;
+        for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) dot(px + dx, py + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }); });
+    }
+    /* format marks (level M, mask 0) */
+    var fmt = 0x5412;
+    function bit(v, b) { return (v >>> b) & 1; }
+    for (i = 0; i <= 5; i++) dot(8, i, bit(fmt, i));
+    dot(8, 7, bit(fmt, 6)); dot(8, 8, bit(fmt, 7)); dot(7, 8, bit(fmt, 8));
+    for (i = 9; i < 15; i++) dot(14 - i, 8, bit(fmt, i));
+    for (i = 0; i < 8; i++) dot(size - 1 - i, 8, bit(fmt, i));
+    for (i = 8; i < 15; i++) dot(8, size - 15 + i, bit(fmt, i));
+    dot(8, size - 8, 1);
+    if (ver >= 7) {
+      var r = ver;
+      for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      var vb = (ver << 12) | r;
+      for (i = 0; i < 18; i++) { x = size - 11 + i % 3; y = Math.floor(i / 3); dot(x, y, bit(vb, i)); dot(y, x, bit(vb, i)); }
+    }
+    /* data, zig-zag from the bottom right */
+    k = 0;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var v = 0; v < size; v++) for (j = 0; j < 2; j++) {
+        x = right - j; y = ((right + 1) & 2) === 0 ? size - 1 - v : v;
+        if (fixed[y][x]) continue;
+        var on = k < out.length * 8 ? bit(out[k >>> 3], 7 - (k & 7)) : 0;
+        grid[y][x] = on ^ ((x + y) % 2 === 0 ? 1 : 0); k++;
+      }
+    }
+    var path = '';
+    for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (grid[y][x]) path += 'M' + (x + 4) + ' ' + (y + 4) + 'h1v1h-1z';
+    var full = size + 8;
+    svg.setAttribute('viewBox', '0 0 ' + full + ' ' + full);
+    svg.innerHTML = '';
+    var NS = 'http://www.w3.org/2000/svg';
+    var bg = document.createElementNS(NS, 'rect'), fg = document.createElementNS(NS, 'path');
+    bg.setAttribute('width', full); bg.setAttribute('height', full); bg.setAttribute('fill', '#fff');
+    fg.setAttribute('fill', '#000'); fg.setAttribute('d', path);
+    svg.appendChild(bg); svg.appendChild(fg);
+  }
 })();
 </script>
 <script>
+    /* ===== Block copy, right-click and view-source keys ===== */
     (function () {
-      const inField = (t) => t instanceof Element && t.closest('input, textarea');
+      // Copy works in text fields and in the top section (name, contact details)
+      const canCopy = (t) => {
+        const el = t && t.nodeType === 3 ? t.parentElement : t;
+        return el instanceof Element && el.closest('input, textarea, .hero-panel, .contact-strip');
+      };
       ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach((type) => {
-        document.addEventListener(type, (e) => { if (!inField(e.target)) e.preventDefault(); });
+        document.addEventListener(type, (e) => { if (!canCopy(e.target)) e.preventDefault(); });
       });
       document.addEventListener('keydown', (e) => {
         const key = String(e.key).toLowerCase();
         const mod = e.ctrlKey || e.metaKey;
         const devTools = key === 'f12' || (mod && (e.shiftKey || e.altKey) && ['i', 'j', 'c'].includes(key));
         const saveOrSource = mod && ['s', 'u'].includes(key);
-        const copyAll = mod && ['a', 'c', 'x'].includes(key) && !inField(e.target);
+        const picked = String(window.getSelection()) !== '';   // only the allowed parts can be selected
+        const copyAll = mod && ['a', 'c', 'x'].includes(key) && !canCopy(e.target) && !(key === 'c' && picked);
         if (devTools || saveOrSource || copyAll) e.preventDefault();
       });
     })();
   </script>
   <script>
+    /* ===== Main script: buttons, popups, terminal ===== */
     (function () {
       if (/legacy/.test(document.documentElement.className)) return;
       const root = document.documentElement;
       /* ===== Small message at the bottom ===== */
       const toastEl = document.getElementById('toast');
-      const prefersReducedMotion = window.msaApp || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isTouchHardware = window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0);
       let toastTimer;
 
@@ -3188,14 +3359,14 @@ var ME = {
       let timeFmt = null;
       try {
         dateFmt = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Asia/Dhaka',
+          timeZone: ME.timeZone,
           weekday: 'short',
           day: '2-digit',
           month: 'short',
           year: 'numeric'
         });
         timeFmt = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Asia/Dhaka',
+          timeZone: ME.timeZone,
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
@@ -3215,14 +3386,14 @@ var ME = {
             dateEl.textContent = dStr;
             lastDateStr = dStr;
           }
-          clockEl.textContent = `${timeFmt.format(now)} UTC+6`;
+          clockEl.textContent = `${timeFmt.format(now)} ${ME.utc}`;
         } else {
           const dStr = now.toDateString();
           if (dStr !== lastDateStr) {
             dateEl.textContent = dStr;
             lastDateStr = dStr;
           }
-          clockEl.textContent = 'UTC+6';
+          clockEl.textContent = ME.utc;
         }
       }
       updateClock();
@@ -3301,7 +3472,20 @@ var ME = {
         if (prefersReducedMotion) scrambleEl.textContent = text;
         else runScramble(scrambleEl);
       }
-      scrambleEl.addEventListener('click', nextName);
+      // Selecting text is not a tap: no language change and no link opening
+      const textPicked = () => String(window.getSelection()) !== '';
+      // Pressing the name stops the letter effect, so the real name can be selected
+      scrambleEl.addEventListener('pointerdown', () => {
+        if (!scrambleTimer) return;
+        clearInterval(scrambleTimer);
+        scrambleTimer = null;
+        scrambleEl.textContent = scrambleEl.dataset.value;
+      });
+      scrambleEl.addEventListener('click', () => { if (!textPicked()) nextName(); });
+      document.querySelectorAll('.contact-strip .contact-link').forEach((a) => {
+        a.draggable = false;
+        a.addEventListener('click', (e) => { if (e.detail && textPicked()) e.preventDefault(); });
+      });
       scrambleEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextName(); }
       });
@@ -3334,6 +3518,16 @@ var ME = {
 
       /* ===== Press and hold ===== */
       (function () {
+        // True when the finger or mouse is on letters (6px margin), not on the empty card
+        const onText = (el, x, y) => {
+          const range = document.createRange();
+          return Array.from(el.childNodes).some((node) => {
+            if (node.nodeType !== 3 || !node.textContent.trim()) return false;
+            range.selectNodeContents(node);
+            return Array.from(range.getClientRects()).some((r) =>
+              x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6);
+          });
+        };
         let timer = null;
         let startX = 0;
         let startY = 0;
@@ -3350,6 +3544,8 @@ var ME = {
           timer = setTimeout(() => {
             held = true;
             if (prefersReducedMotion || !section) return;
+            // Top section: animate only when the empty area is held, so text can be copied
+            if (section.classList.contains('hero-panel') && (e.target.closest('button, a, [role="button"], img, svg') || onText(e.target, startX, startY))) return;
             section.classList.add('held');
             setTimeout(() => section.classList.remove('held'), 720);
           }, 420);
@@ -3395,7 +3591,7 @@ var ME = {
       function triggerCorePing(silent) {
         playPhotoFx();
         if (!silent) {
-          showToast('MSA CORE // SIGNAL VERIFIED');
+          showToast(ME.initials + ' CORE // SIGNAL VERIFIED');
         }
       }
 
@@ -3443,36 +3639,11 @@ var ME = {
       const themes = ['cyan', 'gold', 'emerald'];
       /* ===== Theme colors and Light/Dark ===== */
       const swatches = document.querySelectorAll('.swatch');
-      const rgbMap = { cyan: '34, 211, 238', gold: '240, 201, 117', emerald: '52, 211, 153' };
-      const canvasColors = {
-        tier0: 'rgba(34, 211, 238, 0.06)',
-        tier1: 'rgba(34, 211, 238, 0.13)',
-        tier2: 'rgba(34, 211, 238, 0.21)',
-        mouse: 'rgba(34, 211, 238, 0.34)',
-        dot: 'rgba(34, 211, 238, 0.78)'
-      };
-
-      function updateCanvasColors(rgb) {
-        canvasColors.tier0 = `rgba(${rgb}, 0.06)`;
-        canvasColors.tier1 = `rgba(${rgb}, 0.13)`;
-        canvasColors.tier2 = `rgba(${rgb}, 0.21)`;
-        canvasColors.mouse = `rgba(${rgb}, 0.34)`;
-        canvasColors.dot = `rgba(${rgb}, 0.78)`;
-      }
-
-      const lightRgbMap = { cyan: '3, 105, 161', gold: '146, 64, 14', emerald: '4, 108, 78' };
-      function refreshCanvasColors() {
-        const theme = root.getAttribute('data-theme') || 'cyan';
-        const map = root.getAttribute('data-mode') === 'light' ? lightRgbMap : rgbMap;
-        updateCanvasColors(map[theme] || map.cyan);
-      }
-
       const modeBtn = document.getElementById('modeBtn');
       function setMode(light, persist = true) {
         root.setAttribute('data-mode', light ? 'light' : 'dark');
         modeBtn.setAttribute('aria-pressed', String(light));
         document.getElementById('modeLabel').textContent = light ? 'Dark' : 'Light';
-        refreshCanvasColors();
         document.querySelector('meta[name="theme-color"]').content = light ? '#e4e7ec' : '#03060c';
         if (persist) {
           try {
@@ -3538,7 +3709,6 @@ var ME = {
           s.classList.toggle('active', isActive);
           s.setAttribute('aria-pressed', String(isActive));
         });
-        refreshCanvasColors();
         if (persist) {
           try { localStorage.setItem('msa-theme', valid); } catch {}
         }
@@ -3561,35 +3731,10 @@ var ME = {
 
       /* ===== Scrolling and section reveal ===== */
       const progressFill = document.getElementById('scrollProgressFill');
-      const parallaxOrbs = document.getElementById('parallaxOrbs');
-      const railDots = document.querySelectorAll('.rail-dot');
-      const trackedSections = document.querySelectorAll('[data-track-section]');
 
       const vv = window.visualViewport || null;
       let smoothProgress = 0;
-      let scrollParallaxOffset = 0;
       let scrollRAF = null;
-      let isZoomed = false;
-      let isUserInteracting = false;
-      let interactIdleTimer = null;
-
-      function markTouchInteraction() {
-        if (!isTouchHardware) return;
-        isUserInteracting = true;
-        clearTimeout(interactIdleTimer);
-        interactIdleTimer = setTimeout(() => {
-          isUserInteracting = false;
-        }, 180);
-      }
-
-      function syncZoomState() {
-        const zoomedNow = Boolean(isTouchHardware && vv && vv.scale > 1.06);
-        if (zoomedNow !== isZoomed) {
-          isZoomed = zoomedNow;
-          root.classList.toggle('is-zoomed', isZoomed);
-        }
-      }
-
       function getScrollMetrics() {
         const docHeight = Math.max(
           root.scrollHeight,
@@ -3621,29 +3766,20 @@ var ME = {
       }
 
       function updateScrollVisuals() {
-        if (!zoomSettle) syncZoomState();
-        const { scrollTop, progress: rawProgress } = getScrollMetrics();
+        const { progress: rawProgress } = getScrollMetrics();
 
         if (isTouchHardware) {
           smoothProgress = rawProgress;
-          scrollParallaxOffset = scrollTop;
           progressFill.style.transform = `scaleX(${rawProgress.toFixed(4)})`;
         } else {
           smoothProgress += (rawProgress - smoothProgress) * 0.18;
-          scrollParallaxOffset += (scrollTop - scrollParallaxOffset) * 0.18;
           progressFill.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
-
-          if (!prefersReducedMotion && parallaxOrbs) {
-            const shiftY = -(smoothProgress * 90);
-            parallaxOrbs.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
-          }
         }
 
         if (!isTouchHardware && Math.abs(rawProgress - smoothProgress) > 0.0005) {
           scrollRAF = requestAnimationFrame(updateScrollVisuals);
         } else {
           smoothProgress = rawProgress;
-          scrollParallaxOffset = scrollTop;
           scrollRAF = null;
         }
       }
@@ -3660,39 +3796,13 @@ var ME = {
         clearTimeout(scrollPause);
         scrollPause = setTimeout(() => root.classList.remove('scrolling'), 180);
       }
-      let zoomSettle = null;
-      function onViewportResize() {
-        pauseMotion();
-        clearTimeout(zoomSettle);
-        zoomSettle = setTimeout(() => {
-          zoomSettle = null;
-          syncZoomState();
-          scheduleScrollUpdate();
-        }, 220);
-      }
-      window.addEventListener('resize', onViewportResize, { passive: true });
+      window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
       window.addEventListener('scroll', () => {
         pauseMotion();
-        markTouchInteraction();
         scheduleScrollUpdate();
       }, { passive: true });
 
-      if (vv) {
-        vv.addEventListener('scroll', () => {
-          markTouchInteraction();
-          scheduleScrollUpdate();
-        }, { passive: true });
-
-        vv.addEventListener('resize', () => {
-          markTouchInteraction();
-          onViewportResize();
-        }, { passive: true });
-      }
-
-      if (isTouchHardware) {
-        window.addEventListener('touchstart', markTouchInteraction, { passive: true });
-        window.addEventListener('touchmove', markTouchInteraction, { passive: true });
-      }
+      if (vv) vv.addEventListener('resize', scheduleScrollUpdate, { passive: true });
 
       if ('ResizeObserver' in window && document.body) {
         new ResizeObserver(() => scheduleScrollUpdate()).observe(document.body);
@@ -3731,26 +3841,6 @@ var ME = {
           entries.forEach((entry) => entry.target.classList.toggle('offscreen', !entry.isIntersecting));
         }, { rootMargin: '100px 0px' });
         document.querySelectorAll('.holo-panel').forEach((el) => pauseObserver.observe(el));
-      }
-
-      if ('IntersectionObserver' in window && railDots.length) {
-        const sectionObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const id = entry.target.dataset.trackSection;
-                railDots.forEach((dot) => {
-                  const isCurrent = dot.dataset.section === id;
-                  dot.classList.toggle('active', isCurrent);
-                  if (isCurrent) dot.setAttribute('aria-current', 'location');
-                  else dot.removeAttribute('aria-current');
-                });
-              }
-            });
-          },
-          { rootMargin: '-32% 0px -52% 0px' }
-        );
-        trackedSections.forEach((sec) => sectionObserver.observe(sec));
       }
 
       const panelRectCache = new WeakMap();
@@ -3793,6 +3883,31 @@ var ME = {
         });
       }
 
+      /* ===== Play items one by one when they come on screen ===== */
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const itemObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.remove('wait');
+            entry.target.classList.add('play');
+            itemObserver.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        document.querySelectorAll('.exp-node, .skill-cat').forEach((el) => {
+          el.classList.add('wait');
+          itemObserver.observe(el);
+        });
+      }
+
+      /* ===== Zoom off: pinch (Apple), Ctrl + wheel, Ctrl + plus / minus / zero ===== */
+      ['gesturestart', 'gesturechange'].forEach((type) => {
+        document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+      });
+      window.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault();
+      });
+
       /* ===== Experience filter buttons ===== */
       const filterBtns = document.querySelectorAll('.filter-btn');
       const expNodes = document.querySelectorAll('.exp-node');
@@ -3809,10 +3924,10 @@ var ME = {
           expNodes.forEach((node) => {
             const match = mode === 'all' || node.dataset.domain === mode;
             node.classList.toggle('dimmed', !match);
-            node.classList.remove('filtered-in');
+            node.classList.remove('filtered-in', 'play', 'wait');
             if (match && !prefersReducedMotion) {
               void node.offsetWidth;
-              node.classList.add('filtered-in');
+              node.classList.add('filtered-in', 'play');
             }
           });
 
@@ -3844,17 +3959,7 @@ var ME = {
       /* ===== Save Contact and Share ===== */
       function saveContact() {
         if (window.showAppNote) { window.showAppNote(); return; }
-        const parts = ME.name.split(' '), first = parts.shift(), last = parts.pop() || '';
-        const card = [
-          'BEGIN:VCARD', 'VERSION:3.0',
-          `N:${last};${parts.join(' ')};;${first};`, `FN:${ME.name}`,
-          `TITLE:${ME.titles.join(' | ')}`,
-          `EMAIL;TYPE=INTERNET:${ME.email}`,
-          `TEL;TYPE=CELL:${ME.tel}`,
-          `ADR;TYPE=HOME:;;;${ME.city.split(', ')[0]};;;${ME.city.split(', ')[1] || ''}`,
-          `URL:${ME.git}`,
-          'END:VCARD'
-        ].join('\r\n') + '\r\n';
+        const card = ME.vcard;
         const url = URL.createObjectURL(new Blob([card], { type: 'text/vcard;charset=utf-8' }));
         const a = document.createElement('a');
         a.href = url;
@@ -3910,16 +4015,13 @@ var ME = {
         if (!termSpacer) return;
         const viewW = vvp ? vvp.width : window.innerWidth;
         const viewH = vvp ? vvp.height : window.innerHeight;
-        const zoom = isTouchHardware ? Math.min(3, Math.max(1, viewW / Math.min(screen.width, screen.height))) : 1;
-        const k = zoom > 1.3 ? zoom : 1;
-        const width = Math.min(560, viewW / k - 32);
-        const height = Math.min(360, viewH / k - 24);
+        const width = Math.min(560, viewW - 32);
+        const height = Math.min(360, viewH - 24);
         const style = termPanel.style;
         style.width = `${width}px`;
         style.height = `${height}px`;
-        style.left = `${(vvp ? vvp.offsetLeft : 0) + (viewW - width * k) / 2}px`;
-        style.top = `${(vvp ? vvp.offsetTop : 0) + 8 * k}px`;
-        style.transform = `scale(${k})`;
+        style.left = `${(vvp ? vvp.offsetLeft : 0) + (viewW - width) / 2}px`;
+        style.top = `${(vvp ? vvp.offsetTop : 0) + 8}px`;
         termPanel.classList.toggle('compact', height < 300);
         termOut.scrollTop = termOut.scrollHeight;
       }
@@ -3938,7 +4040,6 @@ var ME = {
         const screenSide = window.innerWidth > window.innerHeight ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
         if (isTouchHardware && window.innerWidth / screenSide > 1.15) return;
         clearTimeout(settleTimer);
-        delete document.body.dataset.settling;
         savedScroll = window.scrollY;
         termSpacer = document.createElement('div');
         termSpacer.style.height = `${termPanel.offsetHeight}px`;
@@ -3954,7 +4055,6 @@ var ME = {
 
       function exitTyping() {
         if (!termSpacer || closeAnim) return;
-        document.body.dataset.settling = '1';
         if (prefersReducedMotion) { finishExit(); return; }
         closeAnim = termPanel.animate([...popFrames].reverse(), { duration: 120, easing: 'ease-in', fill: 'forwards' });
         closeAnim.onfinish = finishExit;
@@ -3966,13 +4066,12 @@ var ME = {
         document.body.classList.remove('typing');
         syncScrollLock();
         termPanel.classList.remove('compact');
-        ['width', 'height', 'left', 'top', 'transform'].forEach((p) => termPanel.style.removeProperty(p));
+        ['width', 'height', 'left', 'top'].forEach((p) => termPanel.style.removeProperty(p));
         termSpacer.remove();
         termSpacer = null;
         window.scrollTo({ top: savedScroll, behavior: 'instant' });
         clearTimeout(settleTimer);
         settleTimer = setTimeout(() => {
-          delete document.body.dataset.settling;
           window.scrollTo({ top: savedScroll, behavior: 'instant' });
           window.dispatchEvent(new Event('resize'));
         }, 500);
@@ -3995,19 +4094,21 @@ var ME = {
           else if (keyboardOpen) termInput.blur();
         });
       }
-      /* ===== Terminal answers (change your details here too) ===== */
+      /* ===== Terminal answers (built from MY DETAILS) ===== */
       let historyIdx = -1;
       let typeTimer = null;
 
       const cmdResponses = {
         whoami: [`NAME      : ${ME.name}`, `I DO      : ${ME.titles.join(', ')}`, `ALSO      : ${ME.nameJa} / ${ME.nameBn}`,
-          `FROM      : ${ME.city} (UTC+6), ready to work remotely`,
-          ...ME.education.map((d) => `STUDIED   : ${d.degree} · ${d.result}`), `SINCE     : ${ME.since}`].join('\n'),
+          `FROM      : ${ME.city} (${ME.utc}), ready to work remotely`,
+          ...ME.education.map((d) => `STUDIED   : ${d.degree}${d.result ? ' · ' + d.result : ''}`), `SINCE     : ${ME.since}`].join('\n'),
         stack: ME.skills.map((g) => `[${g.group}]  ${g.list.join(', ').replace(/\*/g, '')}`).join('\n'),
         verify: [...ME.awards.map((a) => `BADGE    : ${a.title} [VERIFIED]\n           ${a.text}`), `PROFILE  : ${ME.git}`].join('\n'),
-        contact: [`LOCATION : ${ME.city}`, `EMAIL    : ${ME.email}`, `PHONE    : ${ME.phone}`, `WHATSAPP : ${ME.wa}`, `GITHUB   : ${ME.git}`].join('\n'),
-        hire: ['YES, I am open to remote work anywhere.', `GOOD FOR : ${ME.titles.join(', ')}`, `TIME     : UTC+6 (${ME.city})`,
-          `EMAIL    : ${ME.email}`, `WHATSAPP : @${ME.whatsapp}`].join('\n'),
+        contact: [`LOCATION : ${ME.city}`, `EMAIL    : ${ME.email}`, `PHONE    : ${ME.phone}`, `WHATSAPP : ${ME.wa}`, `GITHUB   : ${ME.git}`,
+          ...(ME.social || []).filter((x) => x.link).map((x) => `${x.name.toUpperCase().padEnd(9)}: ${x.link}`)].join('\n'),
+        hire: ['YES, I am open to remote work anywhere.', `GOOD FOR : ${ME.titles.join(', ')}`, `TIME     : ${ME.utc} (${ME.city})`,
+          `EMAIL    : ${ME.email}`, `WHATSAPP : @${ME.whatsapp}`,
+          ...(ME.social || []).filter((x) => x.link).map((x) => `${x.name.toUpperCase().padEnd(9)}: ${x.link}`)].join('\n'),
         help: [
           'AVAILABLE COMMANDS:',
           '  whoami      · Who I am',
@@ -4019,9 +4120,9 @@ var ME = {
           '  whatsapp    · Open a WhatsApp chat',
           '  theme <id>  · Switch spectrum (cyan | gold | emerald)',
           '  light/dark  · Switch display mode',
-          '  time        · Khulna time next to yours',
+          `  time        · ${ME.town} time next to yours`,
           '  share       · Share this resume',
-          '  ping        · Pulse the MSA orbital monogram core',
+          `  ping        · Pulse the ${ME.initials} orbital monogram core`,
           '  print       · Open clean 1-page A4 print view',
           '  vcard       · Download contact card',
           '  qr          · Show QR contact card',
@@ -4032,11 +4133,11 @@ var ME = {
       function getNeofetch() {
         const activeTheme = (root.getAttribute('data-theme') || 'cyan').toUpperCase();
         return [
-          '  [MSA]   sahed@khulna-node',
+          `  [${ME.initials}]   ${ME.prompt}-node`,
           '  -----   -----------------------------------------',
           `  DOES    ${ME.titles.join(' · ')}`,
-          `  BASE    ${ME.city} (UTC+6 · Global Remote)`,
-          ...ME.education.map((d) => `  DEGREE  ${d.degree} · ${d.result}`),
+          `  BASE    ${ME.city} (${ME.utc} · Global Remote)`,
+          ...ME.education.map((d) => `  DEGREE  ${d.degree}${d.result ? ' · ' + d.result : ''}`),
           ...ME.awards.map((a) => `  BADGE   ${a.title} [VERIFIED]`),
           `  LANGS   ${ME.languages.map((l) => `${l.name} (${l.level})`).join(' · ')}`,
           `  THEME   ${activeTheme} · ${root.getAttribute('data-mode') === 'light' ? 'LIGHT' : 'DARK'} MODE`
@@ -4052,7 +4153,7 @@ var ME = {
 
         const promptSpan = document.createElement('span');
         promptSpan.className = 'term-prompt';
-        promptSpan.textContent = 'sahed@khulna:~$ ';
+        promptSpan.textContent = ME.prompt + ':~$ ';
 
         const cmdTextNode = document.createTextNode(cmdLabel + (bodyText ? '\n' : ''));
         const bodyNode = document.createTextNode('');
@@ -4093,7 +4194,8 @@ var ME = {
 
         if (head === 'clear' || head === 'cls') {
           if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
-          termOut.innerHTML = '<span class="term-prompt">sahed@khulna:~$</span> <span class="term-dim">Console cleared. Type \'help\' for available commands.</span><span class="term-cursor" aria-hidden="true"></span>';
+          termOut.innerHTML = '<span class="term-prompt"></span> <span class="term-dim">Console cleared. Type \'help\' for available commands.</span><span class="term-cursor" aria-hidden="true"></span>';
+          termOut.querySelector('.term-prompt').textContent = ME.prompt + ':~$';
           return;
         }
         if (head === 'whatsapp' || head === 'wa') {
@@ -4193,12 +4295,12 @@ var ME = {
         document.getElementById('timeKhulna').textContent = timeFmt ? timeFmt.format(now) : '--';
         document.getElementById('timeDate').textContent = dateFmt ? dateFmt.format(now) : '';
         document.getElementById('timeYours').textContent = now.toLocaleTimeString('en-GB');
-        const diff = 360 + now.getTimezoneOffset();
+        const diff = ME.utcHours * 60 + now.getTimezoneOffset();
         const hours = Math.floor(Math.abs(diff) / 60);
         const mins = Math.abs(diff) % 60;
         document.getElementById('timeDiff').textContent = diff === 0
-          ? 'Same time as Khulna'
-          : `Khulna is ${hours}h${mins ? ` ${mins}m` : ''} ${diff > 0 ? 'ahead of' : 'behind'} you`;
+          ? 'Same time as ' + ME.town
+          : `${ME.town} is ${hours}h${mins ? ` ${mins}m` : ''} ${diff > 0 ? 'ahead of' : 'behind'} you`;
       }
       function syncScrollLock() {
         document.documentElement.classList.toggle('scroll-lock', Boolean(document.querySelector('.palette-backdrop.open, body.typing')));
@@ -4335,225 +4437,19 @@ var ME = {
         });
       });
 
-      /* ===== Moving background ===== */
-      if (!prefersReducedMotion) {
-        const canvas = document.getElementById('neural-canvas');
-        const ctx = canvas.getContext('2d', { alpha: true });
-        let w = 0, h = 0, nodes = [], py = new Float32Array(0);
-        let animRAF = null;
-        let resizeTimer = null;
-        let isPrinting = false;
-        let lastFrameTime = 0;
-        const frameInterval = 34;
-        const stepSize = isTouchHardware ? 1 : 2;
-
-        const mouse = { x: -9999, y: -9999, active: false };
-        const maxDist = 135;
-        const maxDistSq = maxDist * maxDist;
-        const tier1Sq = (maxDist * 0.66) * (maxDist * 0.66);
-        const tier2Sq = (maxDist * 0.34) * (maxDist * 0.34);
-        const mouseDist = 175;
-        const mouseDistSq = mouseDist * mouseDist;
-
-        const b0 = [];
-        const b1 = [];
-        const b2 = [];
-        const bMouse = [];
-
-        function resize(force) {
-          if (!force && (isZoomed || document.body.classList.contains('typing') || document.body.dataset.settling)) {
-            scheduleScrollUpdate();
-            return;
-          }
-
-          const newW = window.innerWidth;
-          const newH = window.innerHeight;
-
-          if (!force && isTouchHardware && w > 0 && Math.abs(newW - w) < 24 && Math.abs(newH - h) < 240) {
-            scheduleScrollUpdate();
-            return;
-          }
-
-          w = newW;
-          h = newH;
-
-          let scale = isTouchHardware ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.5);
-          const maxPixels = isTouchHardware ? 650000 : 3200000;
-          const area = Math.max(1, w * h);
-          if (area * scale * scale > maxPixels) {
-            scale = Math.sqrt(maxPixels / area);
-          }
-
-          canvas.width = Math.max(1, Math.floor(w * scale));
-          canvas.height = Math.max(1, Math.floor(h * scale));
-          ctx.setTransform(scale, 0, 0, scale, 0, 0);
-
-          const maxNodes = isTouchHardware ? 24 : 44;
-          const minNodes = isTouchHardware ? 16 : 20;
-          const count = Math.min(maxNodes, Math.max(minNodes, Math.floor(area / 36000)));
-          nodes = Array.from({ length: count }, () => ({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.36,
-            vy: (Math.random() - 0.5) * 0.36,
-            r: Math.random() * 1.7 + 1.0,
-            depth: isTouchHardware ? 0 : (Math.random() * 0.16 + 0.06)
-          }));
-          py = new Float32Array(count);
-          scheduleScrollUpdate();
-          invalidatePanelRects();
-        }
-
-        function drawBucket(bucket, strokeStyle) {
-          const len = bucket.length;
-          if (!len) return;
-          ctx.strokeStyle = strokeStyle;
-          ctx.beginPath();
-          for (let k = 0; k < len; k += 4) {
-            ctx.moveTo(bucket[k], bucket[k + 1]);
-            ctx.lineTo(bucket[k + 2], bucket[k + 3]);
-          }
-          ctx.stroke();
-          bucket.length = 0;
-        }
-
-        function animate(now) {
-          if (document.hidden || isPrinting) {
-            animRAF = null;
-            return;
-          }
-
-          if (root.classList.contains('scrolling') || (isTouchHardware && (isZoomed || isUserInteracting)) || (frameInterval && now - lastFrameTime < frameInterval)) {
-            animRAF = requestAnimationFrame(animate);
-            return;
-          }
-          lastFrameTime = now;
-
-          ctx.clearRect(0, 0, w, h);
-
-          const len = nodes.length;
-          for (let i = 0; i < len; i++) {
-            const n = nodes[i];
-            n.x += n.vx * stepSize;
-            n.y += n.vy * stepSize;
-            if (n.x < 0 || n.x > w) n.vx *= -1;
-            if (n.y < 0 || n.y > h) n.vy *= -1;
-
-            if (n.depth) {
-              let shiftedY = (n.y - scrollParallaxOffset * n.depth) % h;
-              if (shiftedY < 0) shiftedY += h;
-              py[i] = shiftedY;
-            } else {
-              py[i] = n.y;
-            }
-          }
-
-          for (let i = 0; i < len; i++) {
-            const nx = nodes[i].x;
-            const ny = py[i];
-
-            for (let j = i + 1; j < len; j++) {
-              const dx = nx - nodes[j].x;
-              const dy = ny - py[j];
-              const dSq = dx * dx + dy * dy;
-              if (dSq < maxDistSq) {
-                if (dSq < tier2Sq) {
-                  b2.push(nx, ny, nodes[j].x, py[j]);
-                } else if (dSq < tier1Sq) {
-                  b1.push(nx, ny, nodes[j].x, py[j]);
-                } else {
-                  b0.push(nx, ny, nodes[j].x, py[j]);
-                }
-              }
-            }
-
-            if (mouse.active) {
-              const mdx = nx - mouse.x;
-              const mdy = ny - mouse.y;
-              if (mdx * mdx + mdy * mdy < mouseDistSq) {
-                bMouse.push(nx, ny, mouse.x, mouse.y);
-              }
-            }
-          }
-
-          ctx.lineWidth = 1;
-          drawBucket(b0, canvasColors.tier0);
-          drawBucket(b1, canvasColors.tier1);
-          drawBucket(b2, canvasColors.tier2);
-          drawBucket(bMouse, canvasColors.mouse);
-
-          ctx.fillStyle = canvasColors.dot;
-          ctx.beginPath();
-          for (let i = 0; i < len; i++) {
-            ctx.moveTo(nodes[i].x + nodes[i].r, py[i]);
-            ctx.arc(nodes[i].x, py[i], nodes[i].r, 0, Math.PI * 2);
-          }
-          ctx.fill();
-
-          animRAF = requestAnimationFrame(animate);
-        }
-
-        function startCanvas() {
-          if (!animRAF && !document.hidden && !isPrinting) {
-            animRAF = requestAnimationFrame(animate);
-          }
-        }
-
-        function stopCanvas() {
-          if (animRAF) {
-            cancelAnimationFrame(animRAF);
-            animRAF = null;
-          }
-        }
-
-        window.addEventListener('resize', () => {
-          clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(() => resize(false), 180);
-        }, { passive: true });
-
-        window.addEventListener('pointermove', (e) => {
-          if (e.pointerType && e.pointerType !== 'mouse') return;
-          mouse.x = e.clientX;
-          mouse.y = e.clientY;
-          mouse.active = true;
-        }, { passive: true });
-
-        window.addEventListener('pointerleave', () => {
-          mouse.active = false;
-        }, { passive: true });
-
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            stopCanvas();
-          } else {
-            updateClock();
-            startCanvas();
-          }
-        });
-
-        window.addEventListener('beforeprint', () => {
-          isPrinting = true;
-          stopCanvas();
-        });
-
-        window.addEventListener('afterprint', () => {
-          isPrinting = false;
-          startCanvas();
-        });
-
-        resize(true);
-        startCanvas();
-      } else {
-        window.addEventListener('resize', () => {
-          scheduleScrollUpdate();
-          invalidatePanelRects();
-        }, { passive: true });
-      }
+      window.addEventListener('resize', () => {
+        scheduleScrollUpdate();
+        invalidatePanelRects();
+      }, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) updateClock();
+      });
     })();
 
     document.documentElement.classList.remove('basic');
   </script>
 <script>
+  /* ===== "Open in browser" note inside apps ===== */
   (function () {
     if (!window.msaApp) return;
     var bar = document.createElement('div');

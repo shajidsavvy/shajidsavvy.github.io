@@ -2264,7 +2264,7 @@
       var iosApp = /iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua) && !navigator.standalone;
       window.msaApp = named || iosApp;
     })();
-    /* Older browsers and Firefox get the plain version. */
+    /* Older browsers get the plain version and Firefox too if turn on. */
     if (/Firefox|FxiOS/.test(navigator.userAgent) || !(window.CSS && window.CSS.supports && window.CSS.supports('color', 'var(--a)'))) {
       document.documentElement.className += ' legacy';
     }
@@ -2318,7 +2318,7 @@ var ME = {
   initials: 'MSA',
   zoom: true,  // true/false = zoom on/off
   copy: true,  // true/false = copy on
-  firefox: true,  // true/false = full/plain version on Firefox (may lag)
+  firefox: false,  // true/false = full/plain version on Firefox (may lag)
   prompt: 'sahed@{city}',
   preview: 'SEO x Web3 specialist in {city}. I help websites get found on Google, write clear articles and study blockchains.',  // Google text
   chart: [ ['SEO', 'SEO', 92], ['WRITING', 'Writing', 90], ['BLOCKCHAIN', 'Blockchain & Web3', 82],  // keep 6
